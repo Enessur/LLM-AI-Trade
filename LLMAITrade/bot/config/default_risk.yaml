@@ -1,0 +1,41 @@
+# Default risk limits for the MVP (BTC, paper trading).
+# These are deliberately CONSERVATIVE. Tighten further before any real capital.
+# Every value is read as Decimal — write numbers as plain decimals.
+
+version: "mvp-2026-06-conservative"
+
+# --- position / size caps ---
+max_leverage: 3
+max_notional_usdc: "200"        # max size of a single position (notional)
+max_position_size: "0.05"       # max BTC units in one position
+max_open_positions: 1           # single symbol, single position for MVP
+
+# --- loss / risk budget ---
+max_risk_per_trade_pct: "0.01"  # risk at most 1% of equity per trade
+max_risk_per_trade_usdc: "10"   # ...and never more than $10 absolute
+max_daily_loss_usdc: "30"       # halt new opens after $30 daily loss
+max_daily_loss_pct: "0.05"      # ...or 5% of day-start equity, whichever first
+max_total_drawdown_pct: "0.20"  # full stop at 20% drawdown from peak
+daily_risk_budget_usdc: "30"    # total risk deployable per day
+
+# --- frequency / behavior ---
+max_trades_per_day: 10
+cooldown_seconds: 300           # min 5 min between trades (matches decision loop)
+post_loss_cooldown_seconds: 900 # 15 min cool-off after a losing trade
+min_confidence: "0.6"           # ignore low-conviction proposals
+
+# --- market-condition filters ---
+max_atr_pct: "0.03"             # skip opens when volatility > 3% ATR/price
+max_spread_bps: "5"             # skip opens when spread > 5 bps
+max_abs_funding_rate: "0.001"   # skip opens when |funding| > 0.1% per interval
+
+# --- mandatory protection ---
+require_stop_loss: true
+require_take_profit: false      # TP optional; SL is non-negotiable
+min_stop_distance_pct: "0.0012" # SL at least 0.12% away (BTC 5m ATR is ~0.08%)
+max_stop_distance_pct: "0.05"   # SL at most 5% away (cap per-unit risk)
+
+# --- behavior switches ---
+clamp_instead_of_reject: true   # cap leverage/notional rather than reject outright
+min_order_notional_usdc: "10"   # ignore dust-sized trades
+allow_add: false                # no pyramiding: one entry per position, exit via SL/TP/CLOSE

@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.env
+.env.*
+
+# Secrets — NEVER commit API keys or wallet keys
+secrets/
+*.key
+*.pem
+keys.yaml
+wallet.json
+
+# Tooling
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# DB / data (faz 1+)
+*.sqlite
+*.sqlite3
+*.db
+data/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
